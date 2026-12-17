@@ -105,5 +105,5 @@ these numbers are not a VBlank budget guarantee. With GBDK 4.5.0 and emulator
 loop still has a cost; savings depend on tileset size and rectangle shape.
 
 For installed-tool and browser checks, see
-[browser delivery validation](../../tools/browser-delivery/README.md). The
+[browser delivery validation](https://github.com/SkyTech6/GBSharp/blob/main/tools/browser-delivery/README.md). The
 release workflow tests the exact four packed packages before publishing them.

@@ -136,7 +136,7 @@ try {
     $toolDirectory = Join-Path $workspace 'tool'
     Invoke-Checked 'dotnet' @('tool', 'install', 'gbsharp', '--version', $version, '--tool-path', $toolDirectory, '--configfile', $config, '--no-cache') $workspace | Out-Null
     $cli = Join-Path $toolDirectory $(if ($IsWindows) { 'gbsharp.exe' } else { 'gbsharp' })
-    $toolAssembly = @(Get-ChildItem $toolDirectory -Recurse -Filter 'gbsharp.dll' | Where-Object { $_.Directory.Name -eq 'any' })
+    $toolAssembly = @(Get-ChildItem $toolDirectory -Force -Recurse -Filter 'gbsharp.dll' | Where-Object { $_.Directory.Name -eq 'any' })
     if ($toolAssembly.Count -ne 1) { throw 'Could not identify the installed tool assembly.' }
     $toolContent = $toolAssembly[0].Directory.FullName
     foreach ($file in @('GBSharp.Framework.dll', 'gbdk.lock.json', 'emulator.lock.json', 'WebPlayer/index.html', 'WebPlayer/player.js')) {

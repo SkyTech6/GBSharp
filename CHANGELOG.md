@@ -8,7 +8,7 @@ section. The CLI, SDK, framework, and analyzer packages version together.
 
 ## Unreleased
 
-## v1.2.0 - 2026-10-30
+## v1.2.0 - 2026-12-17
 
 ### Added
 

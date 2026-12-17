@@ -11,12 +11,13 @@ on:
   workflow_dispatch:
     inputs:
       version_bump:
-        description: Which part of Major.Minor.Patch to increment
+        description: Increment a version component or retry the current version
         type: choice
         options:
           - patch
           - minor
           - major
+          - current
         default: patch
         required: true
 
@@ -51,6 +52,7 @@ jobs:
       # before anything is built or packed, so the assemblies, the packages,
       # and nuget.org all end up carrying the same number the tree has.
       - name: Bump version
+        if: inputs.version_bump != 'current'
         id: bump
         shell: pwsh
         run: |
@@ -101,6 +103,7 @@ jobs:
           "version=$newVersion" >> $env:GITHUB_OUTPUT
 
       - name: Commit version bump
+        if: inputs.version_bump != 'current'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
